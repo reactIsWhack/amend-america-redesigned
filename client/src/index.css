@@ -26,3 +26,12 @@ p {
   margin: 0;
 }
 
+.black-btn {
+    background-color: black;
+    color: #E0E0E0;
+    height: 52px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    cursor: pointer;
+}

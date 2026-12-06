@@ -3,7 +3,12 @@
     align-items: center;
     padding: 14px 20px;
     justify-content: space-between;
-    position: relative;
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+  background-color: #002148;
 }
 
 .navbar a {
@@ -26,15 +31,7 @@
 }
 
 .nav-join-btn {
-    background-color: black;
-    color: #E0E0E0;
-    /* padding: 14px 24px; */
     width: 105px;
-    height: 52px;
-    border: none;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
 }
 
 .burger-container {

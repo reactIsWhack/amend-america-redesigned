@@ -50,7 +50,7 @@ function RightNavContent() {
         <>
             <Link to='/follow-us'>Follow Us</Link>
             <Link to='/about'>About</Link>
-            <button className='nav-join-btn'>Join Us</button>
+            <button className='nav-join-btn black-btn'>Join Us</button>
         </>
     )
 }
