@@ -1,0 +1,28 @@
+body {
+  margin: 0;
+  background-color: #002148;
+  color: white;
+  font-family: "Roboto";
+  width: 100%;
+}
+
+#root {
+  max-width: 100%;
+}
+
+hr {
+    width: 100%;
+    margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--heading);
+  font-weight: 500;
+  color: var(--text-h);
+}
+
+p {
+  margin: 0;
+}
+
