@@ -1,0 +1,25 @@
+.american-update-card img {
+    width: 100%;
+    max-width: 680px;
+}
+
+.american-update-card .title {
+    --fontSize: 24px;
+    margin-top: 24px;
+    font-weight: 450;
+    font-size: var(--fontSize);
+    line-height: calc(var(--fontSize) * 150 / 100);
+}
+
+.american-update-card .date {
+    font-weight: 400;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.american-update-card .status {
+    font-weight: 450;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 20px;
+}

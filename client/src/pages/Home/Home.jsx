@@ -3,6 +3,7 @@ import Intro from './Intro/Intro'
 import AmendmentsBanner from './AmendmentsBanner/AmendmentsBanner'
 import './Home.css';
 import GetInvolved from './GetInvolved/GetInvolved';
+import AmericanUpdateBanner from './AmericanUpdateBanner/AmericanUpdateBanner';
 
 function Home() {
     return (
@@ -10,6 +11,7 @@ function Home() {
             <Intro />
             <AmendmentsBanner />
             <GetInvolved />
+            <AmericanUpdateBanner />
         </div>
     )
 }

@@ -1,0 +1,29 @@
+.american-update-banner-container {
+    width: 100%;
+}
+
+.american-update-banner-container .american-update-content {
+    padding: 60px 36px 40px 36px;
+    max-width: 100%;
+    background-color: #192A50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.american-update-content h1 {
+    font-size: 48px;
+    margin-bottom: 32px;
+}
+
+.american-update-banner-container .article-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+}
+
+@media (max-width: 800px) {
+    .american-update-banner-container .article-cards {
+        grid-template-columns: 1fr;
+    }
+}
