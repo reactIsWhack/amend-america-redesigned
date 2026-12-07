@@ -1,0 +1,71 @@
+.amendments-banner-container {
+    background-color: #5A6FA2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 28px;
+    padding: 0 36px;
+    align-self: stretch;
+    padding: 52px 16px 30px 16px;
+}
+
+.amendments-banner-container button {
+    font-size: 24px;
+    height: 66px;
+    width: 240px;
+    margin-top: 80px;
+}
+
+.amendment-title,
+.amendment-purpose {
+    text-align: center;
+}
+
+.amendment-title {
+    font-weight: 600;
+    font-size: 48px;
+    margin-bottom: 14px;
+}
+
+.amendment-purpose {
+    font-size: 24px;
+    font-weight: 450;
+    margin-bottom: 80px;
+}
+
+.amendments-mini-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+}
+
+.mini-amendment-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.mini-amendment-card img {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.mini-amendment-card p {
+    color: black;
+    font-weight: 700;
+    font-size: 28px;
+    text-align: center;
+    margin-top: 24px;
+}
+
+@media (max-width: 700px) {
+    .amendments-mini-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mini-amendment-card img {
+        max-height: 300px;
+    }
+}
