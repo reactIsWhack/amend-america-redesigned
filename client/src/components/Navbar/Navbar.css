@@ -18,15 +18,15 @@
     white-space: nowrap;
 }
 
-.left-content,
-.right-nav-content {
+.navbar .left-content,
+.navbar .right-nav-content {
     display: flex;
     align-items: center;
     gap: clamp(15px, 3vw, 45px);
     justify-content: space-between;
 }
 
-.left-content img {
+.navbar .left-content img {
     height: 70%;
 }
 

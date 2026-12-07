@@ -2,12 +2,14 @@ import React from 'react'
 import Intro from './Intro/Intro'
 import AmendmentsBanner from './AmendmentsBanner/AmendmentsBanner'
 import './Home.css';
+import GetInvolved from './GetInvolved/GetInvolved';
 
 function Home() {
     return (
         <div className='home'>
             <Intro />
             <AmendmentsBanner />
+            <GetInvolved />
         </div>
     )
 }
