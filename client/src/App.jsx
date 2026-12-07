@@ -2,7 +2,7 @@ import { useState } from 'react'
 import './App.css'
 import { Routes, Route } from 'react-router'
 import Home from './pages/Home/Home.jsx'
-import Navbar from './components/Navbar/Navbar.jsx'
+import Navbar from './features/Navbar/Navbar.jsx'
 
 
 function App() {
