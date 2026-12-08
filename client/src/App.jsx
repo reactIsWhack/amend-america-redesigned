@@ -3,6 +3,7 @@ import './App.css'
 import { Routes, Route } from 'react-router'
 import Home from './pages/Home/Home.jsx'
 import Navbar from './features/Navbar/Navbar.jsx'
+import Footer from './features/Footer/Footer.jsx'
 
 
 function App() {
@@ -13,6 +14,8 @@ function App() {
       <Routes>
         <Route path='/' element={<Home />} />
       </Routes>
+
+      <Footer />
     </>
   )
 }

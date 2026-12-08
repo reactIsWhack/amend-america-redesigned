@@ -1,0 +1,2 @@
+- Make american update section on home page display most recently published articles,
+or articles that align with the user's selected interests (maybe add a filter)
