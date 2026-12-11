@@ -1,0 +1,11 @@
+.mission-container {
+    margin-bottom: 48px;
+}
+
+.mission-statement {
+    margin-top: 18px;
+    --fontSize: 20px;
+    font-size: var(--fontSize);
+    line-height: calc(var(--fontSize) * 160 / 100);
+}
+

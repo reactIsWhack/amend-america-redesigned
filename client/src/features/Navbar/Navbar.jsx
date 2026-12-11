@@ -1,15 +1,18 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './Navbar.css';
 import logo from '../../assets/nav/logo.png'
 import { Link } from 'react-router';
 import useGetPageWidth from '../../hooks/useGetPageWidth';
 import burger from '../../assets/nav/sort.svg';
 import close from '../../assets/nav/close.svg';
+import useClickOutside from '../../hooks/useClickOutside';
 
 function Navbar() {
     const [pageWidthPixels, setPageWidthPixels] = useState(0);
     const [renderBurgerContent, setRenderBurgerContent] = useState(false);
-    useGetPageWidth(setPageWidthPixels);
+    const burgerRef = useRef(null);
+    const largeDropdownRef = useRef(null);
+    const smallDropdownRef = useRef(null);
 
     // rendering constants
     const hamburgerThreshold = 1300; // minimum page with needed to render navbar right content/maximum page width to render hamburger
@@ -20,8 +23,18 @@ function Navbar() {
         setRenderBurgerContent(!renderBurgerContent);
     }
 
+    const handleLinkClick = (e) => {
+        const link = e.target.closest('a');
+        if (link)
+            setTimeout(() => setRenderBurgerContent(false), 0.5)
+    }
+
+    useGetPageWidth(setPageWidthPixels);
+    useClickOutside(largeDropdownRef, setRenderBurgerContent, burgerRef);
+    useClickOutside(smallDropdownRef, setRenderBurgerContent, burgerRef);
+
     return (
-        <nav className='navbar'>
+        <nav className='navbar' onClick={handleLinkClick}>
             <div className='left-content'>
                 <Link to='/'> <img src={logo} /></Link>
                 {pageWidthPixels >= leftContentThreshold && <LeftNavContent />}
@@ -31,16 +44,20 @@ function Navbar() {
                 <div className='right-nav-content'>
                     <RightNavContent />
                 </div> :
-                <div className='burger-container' onClick={handleBurgerClick}>
+                <div className='burger-container' onClick={handleBurgerClick} ref={burgerRef}>
                     {renderBurgerContent ? <img src={close} className='close' /> : <img src={burger} className='burger' />}
                     {renderBurgerContent && pageWidthPixels > leftContentThreshold && <SmallBurgerDropdown
                         pageWidthPixels={pageWidthPixels}
                         leftContentThreshold={leftContentThreshold}
                         americanUpdateThreshold={americanUpdateThreshold}
+                        smallDropdownRef={smallDropdownRef}
                     />}
                 </div>
             }
-            {renderBurgerContent && pageWidthPixels <= leftContentThreshold && <LargeBurgerDropdown />}
+            {renderBurgerContent && pageWidthPixels <= leftContentThreshold &&
+                <LargeBurgerDropdown
+                    largeDropdownRef={largeDropdownRef}
+                />}
         </nav>
     )
 }
@@ -56,9 +73,7 @@ function RightNavContent() {
 }
 
 function AmericanUpdateLink() {
-    return <>
-        <Link to='/american-update'>The American Update</Link>
-    </>
+    return <Link to='/american-update'>The American Update</Link>
 }
 
 function LeftNavContent() {
@@ -70,9 +85,9 @@ function LeftNavContent() {
     )
 }
 
-function SmallBurgerDropdown({ pageWidthPixels, leftContentThreshold, americanUpdateThreshold }) {
+function SmallBurgerDropdown({ pageWidthPixels, leftContentThreshold, americanUpdateThreshold, smallDropdownRef }) {
     return (
-        <div className='burger-right-nav-content'>
+        <div className='burger-right-nav-content' ref={smallDropdownRef}>
             {pageWidthPixels < leftContentThreshold && <LeftNavContent />}
             {pageWidthPixels < americanUpdateThreshold && <AmericanUpdateLink />}
             <RightNavContent />
@@ -80,9 +95,9 @@ function SmallBurgerDropdown({ pageWidthPixels, leftContentThreshold, americanUp
     )
 }
 
-function LargeBurgerDropdown() {
+function LargeBurgerDropdown({ largeDropdownRef }) {
     return (
-        <div className='large-burger-dropdown'>
+        <div className='large-burger-dropdown' ref={largeDropdownRef}>
             <LeftNavContent />
             <AmericanUpdateLink />
             <RightNavContent />
